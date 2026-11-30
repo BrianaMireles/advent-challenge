@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>15 Days of Selling Advent Challenge</title>
+
+<style>
+
+body{
+margin:0;
+background:#0f1d16;
+font-family:Arial,sans-serif;
+overflow-x:hidden;
+}
+
+#snow{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:5;
+}
+
+.container{
+position:relative;
+width:100%;
+max-width:1365px;
+margin:auto;
+}
+
+.flyer{
+width:100%;
+display:block;
+}
+
+/* INVISIBLE CLICKABLE DOORS */
+
+.door{
+position:absolute;
+cursor:pointer;
+z-index:20;
+background:rgba(255,255,255,0);
+}
+
+/* TOP ROW */
+
+#door1 {left:24%; top:37%; width:11%; height:11%;}
+#door2 {left:37%; top:37%; width:11%; height:11%;}
+#door3 {left:50%; top:37%; width:11%; height:11%;}
+#door4 {left:63%; top:37%; width:11%; height:11%;}
+#door5 {left:76%; top:37%; width:11%; height:11%;}
+
+/* MIDDLE ROW */
+
+#door6 {left:24%; top:49%; width:11%; height:11%;}
+#door7 {left:37%; top:49%; width:11%; height:11%;}
+#door8 {left:50%; top:49%; width:11%; height:11%;}
+#door9 {left:63%; top:49%; width:11%; height:11%;}
+#door10 {left:76%; top:49%; width:11%; height:11%;}
+
+/* BOTTOM ROW */
+
+#door11 {left:24%; top:61%; width:11%; height:11%;}
+#door12 {left:37%; top:61%; width:11%; height:11%;}
+#door13 {left:50%; top:61%; width:11%; height:11%;}
+#door14 {left:63%; top:61%; width:11%; height:11%;}
+#door15 {left:76%; top:61%; width:11%; height:11%;}
+
+/* UPDATED DOOR */
+
+.reveal-door{
+position:absolute;
+left:23.8%;
+top:36.8%;
+width:11.2%;
+height:11.3%;
+transform-origin:left center;
+background:linear-gradient(
+135deg,
+#5f0000 0%,
+#8f0000 35%,
+#b30000 100%
+);
+border:3px solid #d4af37;
+display:none;
+z-index:30;
+border-radius:4px;
+box-shadow:
+0 0 15px rgba(255,215,0,.45),
+0 0 35px rgba(255,215,0,.35),
+inset 0 0 10px rgba(255,255,255,.15);
+}
+
+.open{
+display:block;
+animation:openDoor 1.2s forwards;
+}
+
+@keyframes openDoor {
+
+0%{
+transform:
+perspective(1200px)
+rotateY(0deg);
+}
+
+30%{
+transform:
+perspective(1200px)
+rotateY(-25deg);
+}
+
+60%{
+transform:
+perspective(1200px)
+rotateY(-70deg);
+}
+
+100%{
+transform:
+perspective(1200px)
+rotateY(-120deg);
+}
+
+}
+
+.light{
+position:absolute;
+left:23.8%;
+top:36.8%;
+width:11.2%;
+height:11.3%;
+background:radial-gradient(circle,
+rgba(255,255,180,1) 0%,
+rgba(255,215,0,.95) 35%,
+rgba(255,215,0,0) 90%);
+opacity:0;
+z-index:25;
+pointer-events:none;
+}
+
+.showLight{
+animation:lightBurst 2s forwards;
+}
+
+@keyframes lightBurst{
+0%{opacity:0;}
+100%{opacity:1;}
+}
+
+.spark{
+position:absolute;
+font-size:28px;
+pointer-events:none;
+animation:sparkle 2.5s forwards;
+z-index:40;
+}
+
+@keyframes sparkle{
+0%{
+opacity:0;
+transform:translateY(40px) scale(.4);
+}
+20%{
+opacity:1;
+}
+100%{
+opacity:0;
+transform:translateY(-140px) scale(2);
+}
+}
+
+.gift{
+position:fixed;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+font-size:120px;
+display:none;
+z-index:200;
+}
+
+@keyframes giftPop {
+
+0%{
+transform:
+translate(-50%,-50%)
+scale(.2)
+rotate(-15deg);
+opacity:0;
+}
+
+50%{
+transform:
+translate(-50%,-50%)
+scale(1.15)
+rotate(6deg);
+opacity:1;
+}
+
+100%{
+transform:
+translate(-50%,-50%)
+scale(1)
+rotate(0deg);
+opacity:1;
+}
+
+}
+
+.challenge{
+position:fixed;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+background:white;
+color:#123;
+padding:25px;
+width:340px;
+max-width:90%;
+border-radius:18px;
+text-align:center;
+display:none;
+z-index:300;
+box-shadow:0 0 40px rgba(0,0,0,.4);
+}
+
+.challenge h2{
+margin-top:0;
+color:#8b0000;
+}
+
+.musicBtn{
+position:fixed;
+top:15px;
+right:15px;
+z-index:999;
+padding:10px 16px;
+border:none;
+border-radius:10px;
+background:#065f46;
+color:white;
+cursor:pointer;
+font-weight:bold;
+}
+
+.closeBtn{
+background:#8b0000;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+
+<button class="musicBtn" id="musicBtn">
+🎵 Music
+</button>
+
+<div class="container">
+
+<img src="download.png.png" class="flyer">
+
+<div class="light" id="light"></div>
+
+<div class="reveal-door" id="revealDoor"></div>
+
+<div id="door1" class="door"></div>
+<div id="door2" class="door"></div>
+<div id="door3" class="door"></div>
+<div id="door4" class="door"></div>
+<div id="door5" class="door"></div>
+
+<div id="door6" class="door"></div>
+<div id="door7" class="door"></div>
+<div id="door8" class="door"></div>
+<div id="door9" class="door"></div>
+<div id="door10" class="door"></div>
+
+<div id="door11" class="door"></div>
+<div id="door12" class="door"></div>
+<div id="door13" class="door"></div>
+<div id="door14" class="door"></div>
+<div id="door15" class="door"></div>
+
+</div>
+
+<div id="gift" class="gift">
+🎁
+</div>
+
+<div class="challenge" id="challenge"></div>
+
+<script>
+
+const openedDoors =
+JSON.parse(localStorage.getItem("adventDoors")) || {};
+
+if(openedDoors[1]){
+
+document.getElementById("revealDoor")
+.classList.add("open");
+
+document.getElementById("light")
+.classList.add("showLight");
+
+}
+
+document.getElementById("door1")
+.addEventListener("click", openDayOne);
+
+function openDayOne(){
+
+if(openedDoors[1]){
+
+showChallenge();
+return;
+
+}
+
+openedDoors[1] = true;
+
+localStorage.setItem(
+"adventDoors",
+JSON.stringify(openedDoors)
+);
+
+document.getElementById("revealDoor")
+.classList.add("open");
+
+document.getElementById("light")
+.classList.add("showLight");
+
+createSparkles();
+
+setTimeout(()=>{
+
+const gift =
+document.getElementById("gift");
+
+gift.style.display="block";
+gift.style.animation=
+"giftPop 1s forwards";
+
+},900);
+
+setTimeout(()=>{
+
+showChallenge();
+
+},1700);
+
+}
+
+function showChallenge(){
+
+document.getElementById("challenge")
+.innerHTML = `
+
+<h2>🎁 Day 1 Challenge</h2>
+
+<p><strong>Total Policies Sold</strong></p>
+
+<p>Sell <strong>3 policies today</strong>.</p>
+
+<p>Earn an entry into this week's
+<strong>$25 Globo Dollar Drawing</strong>.</p>
+
+<p>Multiple winners may be selected.</p>
+
+<button class="closeBtn"
+onclick="closeChallenge()">
+Close
+</button>
+
+`;
+
+document.getElementById("challenge")
+.style.display = "block";
+
+}
+
+function closeChallenge(){
+
+document.getElementById("challenge")
+.style.display="none";
+
+}
+
+for(let i=2;i<=15;i++){
+
+document.getElementById("door"+i)
+.addEventListener("click",()=>{
+
+document.getElementById("challenge")
+.innerHTML = `
+
+<h2>🔒 Door ${i}</h2>
+
+<p>This challenge has not been unlocked yet.</p>
+
+<button class="closeBtn"
+onclick="closeChallenge()">
+Close
+</button>
+
+`;
+
+document.getElementById("challenge")
+.style.display = "block";
+
+});
+
+}
+
+function createSparkles(){
+
+for(let i=0;i<50;i++){
+
+const spark =
+document.createElement("div");
+
+spark.className="spark";
+
+spark.innerHTML =
+Math.random()>.5 ? "✨" : "⭐";
+
+spark.style.left =
+(18 + Math.random()*64)+"%";
+
+spark.style.top =
+(28 + Math.random()*40)+"%";
+
+spark.style.fontSize =
+(18 + Math.random()*24)+"px";
+
+document.body.appendChild(spark);
+
+setTimeout(()=>{
+spark.remove();
+},2500);
+
+}
+
+}
+
+/* SNOW */
+
+const canvas =
+document.getElementById("snow");
+
+const ctx =
+canvas.getContext("2d");
+
+function resize(){
+
+canvas.width =
+window.innerWidth;
+
+canvas.height =
+window.innerHeight;
+
+}
+
+resize();
+
+window.addEventListener(
+"resize",
+resize
+);
+
+const flakes=[];
+
+for(let i=0;i<200;i++){
+
+flakes.push({
+
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*3+1,
+speed:Math.random()*2+1
+
+});
+
+}
+
+function animateSnow(){
+
+ctx.clearRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
+
+ctx.fillStyle="white";
+
+flakes.forEach(f=>{
+
+ctx.beginPath();
+
+ctx.arc(
+f.x,
+f.y,
+f.r,
+0,
+Math.PI*2
+);
+
+ctx.fill();
+
+f.y += f.speed;
+
+if(f.y > canvas.height){
+
+f.y = -5;
+f.x = Math.random()*canvas.width;
+
+}
+
+});
+
+requestAnimationFrame(
+animateSnow
+);
+
+}
+
+animateSnow();
+
+/* MUSIC BUTTON */
+
+document
+.getElementById("musicBtn")
+.addEventListener("click",()=>{
+
+alert(
+"Add Christmas music MP3 later!"
+);
+
+});
+
+</script>
+
+</body>
+</html>
