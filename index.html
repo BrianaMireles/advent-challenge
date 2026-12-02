@@ -74,7 +74,7 @@ background:rgba(255,255,255,0);
 
 .reveal-door{
 position:absolute;
-left:23.8%;
+left:36.8%;
 top:36.8%;
 width:11.2%;
 height:11.3%;
@@ -130,7 +130,7 @@ rotateY(-120deg);
 
 .light{
 position:absolute;
-left:23.8%;
+left:36.8%;
 top:36.8%;
 width:11.2%;
 height:11.3%;
@@ -308,7 +308,13 @@ font-weight:bold;
 const openedDoors =
 JSON.parse(localStorage.getItem("adventDoors")) || {};
 
-if(openedDoors[1]){
+if(openedDoors[2]){
+
+document.getElementById("revealDoor")
+.style.left = "37%";
+
+document.getElementById("light")
+.style.left = "37%";
 
 document.getElementById("revealDoor")
 .classList.add("open");
@@ -318,19 +324,19 @@ document.getElementById("light")
 
 }
 
-document.getElementById("door1")
-.addEventListener("click", openDayOne);
+document.getElementById("door2")
+.addEventListener("click", openDayTwo);
 
-function openDayOne(){
+function openDayTwo(){
 
-if(openedDoors[1]){
+if(openedDoors[2]){
 
 showChallenge();
 return;
 
 }
 
-openedDoors[1] = true;
+openedDoors[2] = true;
 
 localStorage.setItem(
 "adventDoors",
@@ -369,16 +375,22 @@ function showChallenge(){
 document.getElementById("challenge")
 .innerHTML = `
 
-<h2>🎁 Day 1 Challenge</h2>
+<h2>🎁 Day 2 Challenge</h2>
 
-<p><strong>Total Policies Sold</strong></p>
+<p><strong>Bundle Frequency</strong></p>
 
-<p>Sell <strong>3 policies today</strong>.</p>
+<p>
+Achieve <strong>81% Bundle Frequency</strong> today.
+</p>
 
-<p>Earn an entry into this week's
-<strong>$25 Globo Dollar Drawing</strong>.</p>
+<p>
+Earn an entry into this week's
+<strong>$25 Globo Dollar Drawing</strong>.
+</p>
 
-<p>Multiple winners may be selected.</p>
+<p>
+Multiple winners may be selected.
+</p>
 
 <button class="closeBtn"
 onclick="closeChallenge()">
@@ -386,6 +398,7 @@ Close
 </button>
 
 `;
+
 
 document.getElementById("challenge")
 .style.display = "block";
@@ -399,7 +412,9 @@ document.getElementById("challenge")
 
 }
 
-for(let i=2;i<=15;i++){
+for(let i=1;i<=15;i++){
+
+if(i===2) continue;
 
 document.getElementById("door"+i)
 .addEventListener("click",()=>{
