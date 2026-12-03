@@ -44,6 +44,43 @@ position:absolute;
 cursor:pointer;
 z-index:20;
 background:rgba(255,255,255,0);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:34px;
+font-weight:bold;
+color:#ffd700;
+
+text-shadow:
+0 0 5px #ffd700,
+0 0 10px #ffd700,
+0 0 15px #ffd700;
+}
+}
+
+.activeDoor{
+
+outline:3px solid gold;
+outline-offset:-3px;
+
+border-radius:8px;
+
+animation:activePulse 2s infinite alternate;
+
+}
+
+@keyframes activePulse{
+
+0%{
+filter:brightness(1);
+}
+
+100%{
+filter:brightness(1.4);
+}
+
 }
 
 /* TOP ROW */
@@ -74,7 +111,7 @@ background:rgba(255,255,255,0);
 
 .reveal-door{
 position:absolute;
-left:36.8%;
+left:49.8%;
 top:36.8%;
 width:11.2%;
 height:11.3%;
@@ -130,7 +167,7 @@ rotateY(-120deg);
 
 .light{
 position:absolute;
-left:36.8%;
+left:49.8%;
 top:36.8%;
 width:11.2%;
 height:11.3%;
@@ -305,16 +342,17 @@ font-weight:bold;
 
 <script>
 
-const openedDoors =
-JSON.parse(localStorage.getItem("adventDoors")) || {};
+localStorage.removeItem("adventDoors");
 
-if(openedDoors[2]){
+const openedDoors = {};
+
+if(openedDoors[3]){
 
 document.getElementById("revealDoor")
-.style.left = "37%";
+.style.left = "49.8%";
 
 document.getElementById("light")
-.style.left = "37%";
+.style.left = "49.8%";
 
 document.getElementById("revealDoor")
 .classList.add("open");
@@ -324,19 +362,24 @@ document.getElementById("light")
 
 }
 
-document.getElementById("door2")
-.addEventListener("click", openDayTwo);
 
-function openDayTwo(){
+/* Active door */
 
-if(openedDoors[2]){
+document.getElementById("door3")
+.classList.add("activeDoor");
+
+document.getElementById("door3")
+.addEventListener("click", openDayThree);
+
+function openDayThree(){
+
+if(openedDoors[3]){
 
 showChallenge();
 return;
-
 }
 
-openedDoors[2] = true;
+openedDoors[3] = true;
 
 localStorage.setItem(
 "adventDoors",
@@ -375,12 +418,12 @@ function showChallenge(){
 document.getElementById("challenge")
 .innerHTML = `
 
-<h2>🎁 Day 2 Challenge</h2>
-
-<p><strong>Bundle Frequency</strong></p>
-
+<h2>🎁 Day 3 Challenge</h2>
+ 
+<p><strong>Digital Engagement</strong></p>
+ 
 <p>
-Achieve <strong>81% Bundle Frequency</strong> today.
+Reach <strong>50% Digital Engagement</strong> today.
 </p>
 
 <p>
@@ -414,7 +457,7 @@ document.getElementById("challenge")
 
 for(let i=1;i<=15;i++){
 
-if(i===2) continue;
+if(i===3) continue;
 
 document.getElementById("door"+i)
 .addEventListener("click",()=>{
