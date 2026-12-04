@@ -349,10 +349,10 @@ const openedDoors = {};
 if(openedDoors[3]){
 
 document.getElementById("revealDoor")
-.style.left = "49.8%";
+.style.left = "62.8%";
 
 document.getElementById("light")
-.style.left = "49.8%";
+.style.left = "62.8%";
 
 document.getElementById("revealDoor")
 .classList.add("open");
@@ -365,15 +365,15 @@ document.getElementById("light")
 
 /* Active door */
 
-document.getElementById("door3")
+document.getElementById("door4")
 .classList.add("activeDoor");
 
-document.getElementById("door3")
-.addEventListener("click", openDayThree);
+document.getElementById("door4")
+.addEventListener("click", openDayFour);
 
-function openDayThree(){
+function openDayFour(){
 
-if(openedDoors[3]){
+if(openedDoors[4]){
 
 showChallenge();
 return;
@@ -418,12 +418,12 @@ function showChallenge(){
 document.getElementById("challenge")
 .innerHTML = `
 
-<h2>🎁 Day 3 Challenge</h2>
- 
-<p><strong>Digital Engagement</strong></p>
- 
+<h2>🎁 Day 4 Challenge</h2>
+
+<p><strong>SRP</strong></p>
+
 <p>
-Reach <strong>50% Digital Engagement</strong> today.
+Achieve <strong>69%+ SRP</strong> today.
 </p>
 
 <p>
@@ -457,7 +457,7 @@ document.getElementById("challenge")
 
 for(let i=1;i<=15;i++){
 
-if(i===3) continue;
+if(i===4) continue;
 
 document.getElementById("door"+i)
 .addEventListener("click",()=>{
