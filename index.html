@@ -349,37 +349,37 @@ const openedDoors = {};
 if(openedDoors[3]){
 
 document.getElementById("revealDoor")
-.style.left = "62.8%";
-
-document.getElementById("light")
-.style.left = "62.8%";
+.style.left = "37%";
 
 document.getElementById("revealDoor")
-.classList.add("open");
+.style.top = "49%";
 
 document.getElementById("light")
-.classList.add("showLight");
+.style.left = "37%";
+
+document.getElementById("light")
+.style.top = "49%";
 
 }
 
 
 /* Active door */
 
-document.getElementById("door4")
+document.getElementById("door7")
 .classList.add("activeDoor");
 
-document.getElementById("door4")
-.addEventListener("click", openDayFour);
+document.getElementById("door7")
+.addEventListener("click", openDaySeven);
 
-function openDayFour(){
+function openDaySeven(){
 
-if(openedDoors[4]){
+if(openedDoors[7]){
 
 showChallenge();
 return;
 }
 
-openedDoors[3] = true;
+openedDoors[7] = true;
 
 localStorage.setItem(
 "adventDoors",
@@ -418,12 +418,12 @@ function showChallenge(){
 document.getElementById("challenge")
 .innerHTML = `
 
-<h2>🎁 Day 4 Challenge</h2>
+<h2>🎁 Day 7 Challenge</h2>
 
-<p><strong>SRP</strong></p>
+<p><strong>Bundle Close Rate</strong></p>
 
 <p>
-Achieve <strong>69%+ SRP</strong> today.
+Achieve <strong>15% Bundle Close Rate</strong> today.
 </p>
 
 <p>
