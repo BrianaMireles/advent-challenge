@@ -111,7 +111,7 @@ filter:brightness(1.4);
 
 .reveal-door{
 position:absolute;
-left:37%;
+left:50%;
 top:49%;
 width:11.2%;
 height:11.3%;
@@ -167,7 +167,7 @@ rotateY(-120deg);
 
 .light{
 position:absolute;
-left:37%;
+left:50%;
 top:49%;
 width:11.2%;
 height:11.3%;
@@ -349,7 +349,7 @@ const openedDoors = {};
 if(openedDoors[7]){
 
 document.getElementById("revealDoor")
-.style.left = "37%";
+.style.left = "50%";
 
 document.getElementById("revealDoor")
 .style.top = "49%";
@@ -365,21 +365,21 @@ document.getElementById("light")
 
 /* Active door */
 
-document.getElementById("door7")
+document.getElementById("door8")
 .classList.add("activeDoor");
 
-document.getElementById("door7")
-.addEventListener("click", openDaySeven);
+document.getElementById("door8")
+.addEventListener("click", openDayEight);
+  
+function openDayEight(){
 
-function openDaySeven(){
-
-if(openedDoors[7]){
+if(openedDoors[8]){
 
 showChallenge();
 return;
 }
 
-openedDoors[7] = true;
+openedDoors[8] = true;
 
 localStorage.setItem(
 "adventDoors",
@@ -418,12 +418,12 @@ function showChallenge(){
 document.getElementById("challenge")
 .innerHTML = `
 
-<h2>🎁 Day 7 Challenge</h2>
+<h2>🎁 Day 8 Challenge</h2>
 
-<p><strong>Bundle Close Rate</strong></p>
+<p><strong>Total Policies Sold</strong></p>
 
 <p>
-Achieve <strong>15% Bundle Close Rate</strong> today.
+Sell <strong>3 Policies</strong> today.
 </p>
 
 <p>
@@ -457,7 +457,7 @@ document.getElementById("challenge")
 
 for(let i=1;i<=15;i++){
 
-if(i===7) continue;
+if(i===8) continue;
 
 document.getElementById("door"+i)
 .addEventListener("click",()=>{
