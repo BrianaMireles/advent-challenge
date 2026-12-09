@@ -111,7 +111,7 @@ filter:brightness(1.4);
 
 .reveal-door{
 position:absolute;
-left:50%;
+left:63%;
 top:49%;
 width:11.2%;
 height:11.3%;
@@ -167,7 +167,7 @@ rotateY(-120deg);
 
 .light{
 position:absolute;
-left:50%;
+left:63%;
 top:49%;
 width:11.2%;
 height:11.3%;
@@ -349,7 +349,7 @@ const openedDoors = {};
 if(openedDoors[7]){
 
 document.getElementById("revealDoor")
-.style.left = "50%";
+.style.left = "63%";
 
 document.getElementById("revealDoor")
 .style.top = "49%";
@@ -365,21 +365,21 @@ document.getElementById("light")
 
 /* Active door */
 
-document.getElementById("door8")
+document.getElementById("door9")
 .classList.add("activeDoor");
 
-document.getElementById("door8")
-.addEventListener("click", openDayEight);
+document.getElementById("door9")
+.addEventListener("click", openDayNine);
   
-function openDayEight(){
+function openDayNine(){
 
-if(openedDoors[8]){
+if(openedDoors[9]){
 
 showChallenge();
 return;
 }
 
-openedDoors[8] = true;
+openedDoors[9] = true;
 
 localStorage.setItem(
 "adventDoors",
@@ -418,13 +418,14 @@ function showChallenge(){
 document.getElementById("challenge")
 .innerHTML = `
 
-<h2>🎁 Day 8 Challenge</h2>
+<h2>🎁 Day 9 Challenge</h2>
 
-<p><strong>Total Policies Sold</strong></p>
+<p><strong>Bundle Frequency</strong></p>
 
 <p>
-Sell <strong>3 Policies</strong> today.
+Achieve <strong>81% Bundle Frequency</strong> today.
 </p>
+
 
 <p>
 Earn an entry into this week's
@@ -457,7 +458,7 @@ document.getElementById("challenge")
 
 for(let i=1;i<=15;i++){
 
-if(i===8) continue;
+if(i===9) continue;
 
 document.getElementById("door"+i)
 .addEventListener("click",()=>{
