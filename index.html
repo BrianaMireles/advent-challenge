@@ -111,8 +111,8 @@ filter:brightness(1.4);
 
 .reveal-door{
 position:absolute;
-left:76%;
-top:49%;
+left:63%;
+top:61%;
 width:11.2%;
 height:11.3%;
 transform-origin:left center;
@@ -167,8 +167,8 @@ rotateY(-120deg);
 
 .light{
 position:absolute;
-left:76%;
-top:49%;
+left:63%;
+top:61%;
 width:11.2%;
 height:11.3%;
 background:radial-gradient(circle,
@@ -346,13 +346,13 @@ localStorage.removeItem("adventDoors");
 
 const openedDoors = {};
 
-if(openedDoors[7]){
+if(openedDoors[14]){
 
 document.getElementById("revealDoor")
-.style.left = "76%";
+.style.left = "63%";
 
 document.getElementById("revealDoor")
-.style.top = "49%";
+.style.top = "61%";
 
 document.getElementById("light")
 .style.left = "37%";
@@ -365,13 +365,13 @@ document.getElementById("light")
 
 /* Active door */
 
-document.getElementById("door10")
+document.getElementById("door14")
 .classList.add("activeDoor");
 
-document.getElementById("door10")
-.addEventListener("click", openDayTen);
+document.getElementById("door14")
+.addEventListener("click", openDayFourteen);
   
-function openDayTen(){
+function openDayFourteen(){
 
 if(openedDoors[10]){
 
@@ -379,7 +379,7 @@ showChallenge();
 return;
 }
 
-openedDoors[10] = true;
+openedDoors[14] = true;
 
 localStorage.setItem(
 "adventDoors",
@@ -418,12 +418,12 @@ function showChallenge(){
 document.getElementById("challenge")
 .innerHTML = `
 
-<h2>🎁 Day 10 Challenge</h2>
+<h2>🎁 Day 14 Challenge</h2>
 
-<p><strong>Digital Engagement</strong></p>
+<p><strong>Bundle Close Rate</strong></p>
 
 <p>
-Achieve <strong>50% Digital Engagement</strong> today.
+Achieve <strong>15% Bundle Close Rate</strong> today.
 </p>
 
 <p>
@@ -457,7 +457,7 @@ document.getElementById("challenge")
 
 for(let i=1;i<=15;i++){
 
-if(i===10) continue;
+if(i===14) continue;
 
 document.getElementById("door"+i)
 .addEventListener("click",()=>{
