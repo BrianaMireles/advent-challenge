@@ -111,7 +111,7 @@ filter:brightness(1.4);
 
 .reveal-door{
 position:absolute;
-left:63%;
+left:76%;
 top:61%;
 width:11.2%;
 height:11.3%;
@@ -167,7 +167,7 @@ rotateY(-120deg);
 
 .light{
 position:absolute;
-left:63%;
+left:76%;
 top:61%;
 width:11.2%;
 height:11.3%;
@@ -349,7 +349,7 @@ const openedDoors = {};
 if(openedDoors[14]){
 
 document.getElementById("revealDoor")
-.style.left = "63%";
+.style.left = "76%";
 
 document.getElementById("revealDoor")
 .style.top = "61%";
@@ -365,21 +365,21 @@ document.getElementById("light")
 
 /* Active door */
 
-document.getElementById("door14")
+document.getElementById("door15")
 .classList.add("activeDoor");
 
-document.getElementById("door14")
-.addEventListener("click", openDayFourteen);
+document.getElementById("door15")
+.addEventListener("click", openDayFifteen);
   
-function openDayFourteen(){
+function openDayFifteen(){
 
-if(openedDoors[10]){
+if(openedDoors[15]){
 
 showChallenge();
 return;
 }
 
-openedDoors[14] = true;
+openedDoors[15] = true;
 
 localStorage.setItem(
 "adventDoors",
@@ -418,21 +418,29 @@ function showChallenge(){
 document.getElementById("challenge")
 .innerHTML = `
 
-<h2>🎁 Day 14 Challenge</h2>
+<h2>🎄🎁 Day 15 GRAND FINALE! 🎁🎄</h2>
 
-<p><strong>Bundle Close Rate</strong></p>
+<p><strong>🏆 The Ultimate Sales Challenge 🏆</strong></p>
 
 <p>
-Achieve <strong>15% Bundle Close Rate</strong> today.
+🎯 Sell <strong>3+ Policies</strong>
 </p>
 
 <p>
-Earn an entry into this week's
-<strong>$25 Globo Dollar Drawing</strong>.
+<strong>AND</strong>
 </p>
 
 <p>
-Multiple winners may be selected.
+🎯 Achieve <strong>81% Bundle Frequency</strong>
+</p>
+
+<p>
+✨ Complete BOTH goals to earn an entry into
+this week's <strong>$25 Globo Dollar Drawing!</strong>
+</p>
+
+<p>
+🎄 Let's finish our Advent Challenge strong! 🎄
 </p>
 
 <button class="closeBtn"
@@ -457,7 +465,7 @@ document.getElementById("challenge")
 
 for(let i=1;i<=15;i++){
 
-if(i===14) continue;
+if(i===15) continue;
 
 document.getElementById("door"+i)
 .addEventListener("click",()=>{
